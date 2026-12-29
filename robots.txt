@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://sahod-ni-juan-calculator.clean-tools.workers.dev/sitemap.xml

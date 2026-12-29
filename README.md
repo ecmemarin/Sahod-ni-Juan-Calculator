@@ -20,7 +20,7 @@ Cloudflare Pages serves `about.html` at `/about`, so canonical and sitemap URLs 
 
 ## Before going live
 
-- Replace `https://example.com` with your domain in all `.html` files, `robots.txt` and `sitemap.xml`.
+- If you change domains, replace `https://sahod-ni-juan-calculator.clean-tools.workers.dev` in all `.html` files, `robots.txt` and `sitemap.xml`.
 - AdSense: after approval, add the loader script at the `ADSENSE` comment in `index.html`, paste ad units into the `.ad-slot` containers, and add the `ads.txt` file AdSense gives you to the root.
 - Set up a Google-certified consent message (AdSense **Privacy & messaging**) if you serve visitors in the EEA, UK or Switzerland.
 
