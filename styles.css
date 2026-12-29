@@ -60,8 +60,14 @@ nav a[aria-current="page"] { font-weight: 700; }
 
 .layout { display: grid; gap: 1rem; align-items: start; }
 @media (min-width: 60rem) {
-  .layout { grid-template-columns: 20rem minmax(0, 1fr); }
+  .layout { grid-template-columns: 20rem minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .results { grid-column: 2; grid-row: 1 / span 2; }
+  .resources { grid-column: 1; grid-row: 2; }
 }
+
+summary { cursor: pointer; font-weight: 600; padding: .6rem 0; }
+details { border-bottom: 1px solid var(--border); }
+details ol, details ul { margin: 0 0 .75rem; padding-left: 1.25rem; }
 
 .results { display: grid; gap: 1rem; min-width: 0; }
 .results h2.visually-hidden { margin: -1px; }
