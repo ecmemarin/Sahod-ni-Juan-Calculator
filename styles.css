@@ -48,7 +48,7 @@ h3 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
 }
 .site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
 .brand { display: inline-flex; text-decoration: none; }
-.brand img { display: block; width: 6rem; height: 6rem; object-fit: contain; }
+.brand img { display: block; width: 8rem; height: 8rem; object-fit: contain; }
 nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 nav a[aria-current="page"] { font-weight: 700; }
 .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; margin-top: 2rem; }
