@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahod ni Juan — Philippine Semi-Monthly Salary &amp; Tax Calculator</title>
+  <meta name="description" content="Free Philippine semi-monthly take-home pay calculator with SSS, PhilHealth, Pag-IBIG, TRAIN withholding tax and the ₱90,000 13th month and bonus cap.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://example.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sahod ni Juan">
+  <meta property="og:title" content="Philippine Semi-Monthly Salary &amp; Tax Calculator">
+  <meta property="og:description" content="Estimate your 1st and 2nd cut-off net pay with SSS, PhilHealth, Pag-IBIG and TRAIN tax.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:locale" content="en_PH">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5cad'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white'%3E%E2%82%B1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <!-- ADSENSE: after approval, paste the AdSense loader <script> here (replace ca-pub-XXXXXXXXXXXXXXXX). -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./">Sahod ni Juan</a>
+    <nav aria-label="Main">
+      <a href="./" aria-current="page">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Philippine Semi-Monthly Salary &amp; Tax Calculator</h1>
+    <p class="lead">Estimate your take-home pay per cut-off. Everything is computed in your browser.</p>
+    <noscript><p class="notice">Please enable JavaScript to use the calculator.</p></noscript>
+
+    <div class="layout">
+      <form id="calculator" class="card" novalidate autocomplete="off">
+        <h2>Your pay details</h2>
+
+        <div class="field">
+          <label for="salary">Monthly basic salary (₱)</label>
+          <input id="salary" type="number" min="0" step="any" inputmode="decimal" value="30000" aria-describedby="salary-error">
+          <p class="error" id="salary-error" role="alert"></p>
+        </div>
+
+        <fieldset>
+          <legend>Deduction schedule</legend>
+          <label><input type="radio" name="schedule" value="split" checked> Split 50/50 (1st &amp; 2nd cut-off)</label>
+          <label><input type="radio" name="schedule" value="second"> All deductions on 2nd cut-off</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pag-IBIG contribution</legend>
+          <label><input type="radio" name="pagibigMode" value="standard" checked> Standard 2% (max ₱200/month)</label>
+          <label><input type="radio" name="pagibigMode" value="custom"> Custom monthly amount</label>
+          <div class="field" id="custom-pagibig-field" hidden>
+            <label for="pagibig-custom">Custom Pag-IBIG per month (₱)</label>
+            <input id="pagibig-custom" type="number" min="0" step="any" inputmode="decimal" value="200" aria-describedby="pagibig-custom-error">
+            <p class="error" id="pagibig-custom-error" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="de-minimis">Non-taxable de minimis allowances (₱/month)</label>
+          <input id="de-minimis" type="number" min="0" step="any" inputmode="decimal" value="0" aria-describedby="de-minimis-error">
+          <p class="error" id="de-minimis-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="bonuses">Other annual bonuses (₱)</label>
+          <input id="bonuses" type="number" min="0" step="any" inputmode="decimal" value="0" aria-describedby="bonuses-error">
+          <p class="error" id="bonuses-error" role="alert"></p>
+        </div>
+
+        <button type="reset">Reset</button>
+      </form>
+
+      <div class="results">
+        <section aria-labelledby="summary-heading">
+          <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+          <dl class="kpis" aria-live="polite">
+            <div class="card kpi"><dt>1st Cut-off Net</dt><dd id="kpi-first">—</dd></div>
+            <div class="card kpi"><dt>2nd Cut-off Net</dt><dd id="kpi-second">—</dd></div>
+            <div class="card kpi"><dt>Monthly Gross</dt><dd id="kpi-gross">—</dd></div>
+            <div class="card kpi"><dt>Monthly Net</dt><dd id="kpi-net">—</dd></div>
+          </dl>
+          <p class="notice" id="warning" role="alert" hidden>Deductions exceed pay in at least one column. Check your inputs or deduction schedule.</p>
+        </section>
+
+        <section class="card" aria-labelledby="breakdown-heading">
+          <h2 id="breakdown-heading">Breakdown</h2>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="breakdown-heading">
+            <table>
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col">Monthly</th><th scope="col">1st Cut-off</th><th scope="col">2nd Cut-off</th></tr>
+              </thead>
+              <tbody id="breakdown-body"></tbody>
+            </table>
+          </div>
+          <p class="muted" id="table-note"></p>
+        </section>
+
+        <section class="card" aria-labelledby="bonus-heading">
+          <h2 id="bonus-heading">13th month &amp; bonus ₱90,000 cap</h2>
+          <progress id="bonus-bar" max="90000" value="0" aria-labelledby="bonus-heading" aria-describedby="bonus-status"></progress>
+          <p id="bonus-total"></p>
+          <p id="bonus-status" aria-live="polite"></p>
+          <p class="muted">Assumes a full year of service (13th month = one month of basic salary). Bonuses are not included in the monthly net above.</p>
+        </section>
+      </div>
+    </div>
+
+    <p class="notice"><strong>Disclaimer:</strong> This is an estimate only, not tax, legal or payroll advice. Your final annualized BIR tax may vary because of bonuses, absences, overtime, previous employers, de minimis ceilings and employer policy.</p>
+
+    <!-- ADSENSE SLOT 1: below the calculator, away from inputs and KPIs. Paste the <ins class="adsbygoogle"> unit inside this div. -->
+    <div class="ad-slot"></div>
+
+    <section class="card reference" aria-labelledby="how-heading">
+      <h2 id="how-heading">How It's Computed</h2>
+
+      <h3>SSS (employee share)</h3>
+      <p>5% of the Monthly Salary Credit (MSC): salary rounded up to the next ₱500, limited to ₱5,000–₱35,000. The share on MSC above ₱20,000 goes to WISP (MySSS Pension Booster). This simplified rounding can differ from the official SSS bracket table by one ₱500 step (₱25).</p>
+
+      <h3>PhilHealth</h3>
+      <p>5% premium shared equally, so you pay 2.5% of basic salary, using a ₱10,000 floor and ₱100,000 ceiling.</p>
+
+      <h3>Pag-IBIG</h3>
+      <p>2% of salary, capped at ₱200 per month, unless you enter a custom amount. A custom amount is deducted from taxable income in full here; BIR may tax voluntary contributions above the mandatory amount.</p>
+
+      <h3>Withholding tax (TRAIN)</h3>
+      <p>Taxable income = salary − SSS − PhilHealth − Pag-IBIG (never below zero). The monthly tax is then applied to the cut-offs using your deduction schedule.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Monthly withholding tax table">
+        <table>
+          <thead><tr><th scope="col">Monthly taxable income</th><th scope="col">Tax</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">₱20,833 and below</th><td>₱0</td></tr>
+            <tr><th scope="row">Over ₱20,833 to ₱33,333</th><td>15% of excess over ₱20,833</td></tr>
+            <tr><th scope="row">Over ₱33,333 to ₱66,667</th><td>₱1,875 + 20% over ₱33,333</td></tr>
+            <tr><th scope="row">Over ₱66,667 to ₱166,667</th><td>₱8,541.80 + 25% over ₱66,667</td></tr>
+            <tr><th scope="row">Over ₱166,667 to ₱666,667</th><td>₱33,541.80 + 30% over ₱166,667</td></tr>
+            <tr><th scope="row">Over ₱666,667</th><td>₱183,541.80 + 35% over ₱666,667</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>13th month and bonuses</h3>
+      <p>13th month pay and other benefits are tax-exempt up to a combined ₱90,000 per year. Any excess is added to taxable income.</p>
+    </section>
+
+    <!-- ADSENSE SLOT 2: after the reference content. Paste the <ins class="adsbygoogle"> unit inside this div. -->
+    <div class="ad-slot"></div>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="./">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+    <p>Sahod ni Juan is not affiliated with BIR, SSS, PhilHealth or Pag-IBIG Fund.</p>
+  </footer>
+</body>
+</html>
