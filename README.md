@@ -26,7 +26,7 @@ Cloudflare Pages serves `about.html` at `/about`, so canonical and sitemap URLs 
 
 ## Calculation assumptions
 
-- SSS MSC is salary rounded **up** to the next ₱500 (₱5,000–₱35,000). The official SSS table rounds to the nearest bracket, so results can differ by ₱25.
+- SSS MSC follows the official ₱500 brackets (₱5,000–₱35,000), e.g. ₱5,250–₱5,749.99 → ₱5,500.
 - A custom Pag-IBIG amount is fully deducted from taxable income. BIR may treat voluntary contributions above the mandatory amount as taxable.
 - PhilHealth and SSS are based on basic salary. De minimis allowances are split equally between cut-offs and assumed to be within BIR ceilings.
 - 13th month pay assumes a full year of service.

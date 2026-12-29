@@ -17,7 +17,8 @@ const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 
 function computeSSS(salary) {
   if (salary <= 0) return { msc: 0, regular: 0, wisp: 0, total: 0 };
-  const msc = Math.min(35000, Math.max(5000, Math.ceil(salary / 500) * 500));
+  // Official brackets are centred on each MSC, e.g. 5,250–5,749.99 → 5,500.
+  const msc = Math.min(35000, Math.max(5000, Math.floor((salary + 250) / 500) * 500));
   const regular = round2(Math.min(msc, 20000) * 0.05);
   const wisp = round2(Math.max(0, msc - 20000) * 0.05);
   return { msc, regular, wisp, total: round2(regular + wisp) };
